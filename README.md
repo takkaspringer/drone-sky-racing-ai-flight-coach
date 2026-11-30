@@ -104,7 +104,7 @@ hackathon/       .env.example, AI test page (hackathon/ai-test)
 
 ## What is new for the hackathon (since Nov 11, 2026)
 
-The base game existed before the hackathon. It is a Japanese drone-flight learning game used in an elementary-school workshop. Everything AI-related was built during the submission period:
+This is a new project: development started on Nov 26, 2026, inside the submission period. The base game (3D flight, physics, 20 lessons, races, quiz) was built first, for a Japanese elementary-school drone workshop; a separate children's trial version without any AI is published elsewhere and was not changed. The AI Flight Coach edition was then built on top of it from Nov 30 to Dec 1, 2026:
 
 - Firebase AI Logic hybrid inference integration (AUTO / ON-DEVICE / CLOUD, inference-path display, App Check, quotas, cooldown, error recovery)
 - Flight-report extraction from practice and race results

@@ -91,10 +91,10 @@ TypeScript, WebGL2 (custom engine), esbuild, Firebase AI Logic (Firebase JS SDK 
 
 ---
 
-## Pre-existing work disclosure (required)
-DRONE SKY RACING was created **before** the hackathon by the same creator, as a Japanese drone-learning game for children's workshops. That covers the 3D game, physics, 20 lessons, races, exploration and quiz. Its public trial version is a separate product with no AI and was not changed.
+## Project history (transparency)
+This is a **new** project. Development started on **Nov 26, 2026**, inside the submission period (which began Nov 11, 2026). The creator first built the base game (3D flight, physics, 20 lessons, races, exploration and quiz) for a Japanese children's drone workshop. A separate children's trial version without any AI is published elsewhere and was not changed.
 
-**Built during the submission period:**
+**Built for the hackathon on top of it (Nov 30 – Dec 1, 2026):**
 - all Firebase AI Logic integration: hybrid inference with AUTO / ON-DEVICE / CLOUD, `inferenceSource` display, App Check, quotas, cooldown and error handling
 - flight-report extraction from practice and race results
 - the AI Flight Coach UI and AI menu
