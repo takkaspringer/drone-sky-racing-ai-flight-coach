@@ -5,7 +5,7 @@
 Created by **美味しい果糖 (Kato)**.
 
 **▶ Live demo:** https://drone-sky-racing-ai-coach.pages.dev (adults 18+, access code required — see Devpost testing instructions)  
-**▶ Demo video:** [TODO – YouTube URL]
+**▶ Demo video:** https://youtu.be/NGSn6S3at-E (2:06, English captions)
 
 > ⚠️ **Adults only (18+).** This hackathon build calls Google's Gemini API. Under the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms), users must be 18 or older, so the hosted build requires an 18+ confirmation **and** an access code. The game bundle itself (`game.bin`) is **AES-256-GCM encrypted** with a key derived from the access code (PBKDF2-SHA256, 300k iterations); the code is not embedded anywhere, so without it neither the game nor its Firebase config can be loaded. The page is also `noindex` and not linked from anywhere public. The separate children's workshop version of the game contains **no generative AI** and sends no data.
 

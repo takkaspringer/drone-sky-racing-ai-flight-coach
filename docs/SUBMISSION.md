@@ -116,4 +116,4 @@ This is a **new** project. Development started on **Nov 26, 2026**, inside the s
 ## Links
 - Hosted app: https://drone-sky-racing-ai-coach.pages.dev
 - Repository: https://github.com/takkaspringer/drone-sky-racing-ai-flight-coach (Apache-2.0; public after license approval)
-- Demo video: **[TODO YouTube URL]**
+- Demo video: **https://youtu.be/NGSn6S3at-E**
