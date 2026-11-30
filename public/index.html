@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d2a55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DRONE SKY">
+<meta name="description" content="DRONE SKY RACING — 空を飛ぶドローンレースで、本物のプロポ操作（モード1・モード2）を楽しく覚えよう">
+<title>DRONE SKY RACING</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d2a55;overscroll-behavior:none;touch-action:none;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+    font:700 18px "DSR Rounded","M PLUS Rounded 1c","Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;background:radial-gradient(circle at 50% 40%,#2f7fd8,#0d2a55)}
+  #boot .bar{width:220px;height:10px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:14px;overflow:hidden}
+  #boot .bar i{display:block;height:100%;width:30%;background:#ffd23f;border-radius:6px;animation:b 1s infinite alternate ease-in-out}
+  @keyframes b{to{margin-left:70%}}
+  #nogl{display:none;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui"></div>
+<div id="boot"><div style="font-size:30px;letter-spacing:2px">DRONE SKY RACING</div><div style="opacity:.8;margin-top:6px">ドローン・スカイレーシング</div><div class="bar"><i></i></div><div id="nogl">このブラウザでは遊べません。<br>最新のChrome / Safari / Edge でお試しください。</div><div style="opacity:.75;margin-top:14px;font-size:12px">お試し体験版（Unity版で正式リリース予定）</div></div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-ai-coach/
+build-public/
+build-ai-coach/
+hackathon/.env
+*.log

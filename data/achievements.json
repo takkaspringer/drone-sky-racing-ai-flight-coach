@@ -1,0 +1,269 @@
+{
+ "_doc": "実績データ。cond はゲーム内イベントで判定（src/game/Progress.ts）",
+ "achievements": [
+  {
+   "id": "first_takeoff",
+   "name": "初めての離陸",
+   "desc": "はじめてドローンを離陸させた",
+   "icon": "drone",
+   "xp": 50,
+   "title": null
+  },
+  {
+   "id": "first_race",
+   "name": "スタートライン",
+   "desc": "はじめてレースを完走した",
+   "icon": "flag",
+   "xp": 80,
+   "title": null
+  },
+  {
+   "id": "first_win",
+   "name": "初めての優勝",
+   "desc": "レースで1位になった",
+   "icon": "trophy",
+   "xp": 150,
+   "title": "ウィナー"
+  },
+  {
+   "id": "no_miss",
+   "name": "ノーミスレーサー",
+   "desc": "1度もぶつからずにレースを完走した",
+   "icon": "shield",
+   "xp": 200,
+   "title": "ノーミスレーサー"
+  },
+  {
+   "id": "win_all_courses",
+   "name": "スカイチャンピオン",
+   "desc": "3つのコースすべてで1位になった",
+   "icon": "trophy",
+   "xp": 400,
+   "title": "スカイチャンピオン"
+  },
+  {
+   "id": "grandprix_gold",
+   "name": "グランプリ制覇",
+   "desc": "グランプリで総合1位になった",
+   "icon": "trophy",
+   "xp": 300,
+   "title": "グランプリ王者"
+  },
+  {
+   "id": "grandprix_gold_all",
+   "name": "パーフェクトグランプリ",
+   "desc": "上級グランプリで総合1位になった",
+   "icon": "trophy",
+   "xp": 600,
+   "title": "レジェンドパイロット"
+  },
+  {
+   "id": "time_attack",
+   "name": "タイムアタッカー",
+   "desc": "タイムアタックで自己ベストを更新した",
+   "icon": "bolt",
+   "xp": 80,
+   "title": null
+  },
+  {
+   "id": "photographer",
+   "name": "スカイフォトグラファー",
+   "desc": "空撮写真を10枚撮影した",
+   "icon": "camera",
+   "xp": 120,
+   "title": "スカイフォトグラファー"
+  },
+  {
+   "id": "photo_master",
+   "name": "空撮マスター",
+   "desc": "★3の写真ミッションを5つクリアした",
+   "icon": "camera",
+   "xp": 250,
+   "title": "空撮マスター"
+  },
+  {
+   "id": "treasure_hunter",
+   "name": "トレジャーハンター",
+   "desc": "宝箱を10個見つけた",
+   "icon": "gift",
+   "xp": 200,
+   "title": "トレジャーハンター"
+  },
+  {
+   "id": "treasure_all",
+   "name": "伝説の探検家",
+   "desc": "すべての宝箱を見つけた",
+   "icon": "gift",
+   "xp": 500,
+   "title": "伝説の探検家"
+  },
+  {
+   "id": "explorer_30",
+   "name": "ミッションチャレンジャー",
+   "desc": "散策ミッションを30個クリアした",
+   "icon": "explore",
+   "xp": 250,
+   "title": null
+  },
+  {
+   "id": "explorer_all",
+   "name": "ワールドマスター",
+   "desc": "散策ミッションをすべてクリアした",
+   "icon": "explore",
+   "xp": 600,
+   "title": "ワールドマスター"
+  },
+  {
+   "id": "hidden_area",
+   "name": "ひみつの発見",
+   "desc": "隠しエリアを発見した",
+   "icon": "eye",
+   "xp": 100,
+   "title": null
+  },
+  {
+   "id": "hover_master",
+   "name": "ホバリングマスター",
+   "desc": "練習「ホバリング」でSランクを取った",
+   "icon": "target",
+   "xp": 150,
+   "title": "ホバリングマスター"
+  },
+  {
+   "id": "practice_10",
+   "name": "練習熱心",
+   "desc": "練習カリキュラムを10個クリアした",
+   "icon": "practice",
+   "xp": 150,
+   "title": null
+  },
+  {
+   "id": "practice_all",
+   "name": "操縦免許皆伝",
+   "desc": "練習カリキュラムをすべてクリアした",
+   "icon": "practice",
+   "xp": 500,
+   "title": "ベテランパイロット"
+  },
+  {
+   "id": "mode1_master",
+   "name": "モード1マスター",
+   "desc": "モード1で練習カリキュラムを10個クリアした",
+   "icon": "pad",
+   "xp": 200,
+   "title": "モード1マスター"
+  },
+  {
+   "id": "mode2_master",
+   "name": "モード2マスター",
+   "desc": "モード2で練習カリキュラムを10個クリアした",
+   "icon": "pad",
+   "xp": 200,
+   "title": "モード2マスター"
+  },
+  {
+   "id": "fpv_master",
+   "name": "FPVマスター",
+   "desc": "FPV視点でレースに勝利した",
+   "icon": "eye",
+   "xp": 250,
+   "title": "FPVマスター"
+  },
+  {
+   "id": "acro_pilot",
+   "name": "アクロパイロット",
+   "desc": "Acroモードでレースを完走した",
+   "icon": "bolt",
+   "xp": 250,
+   "title": "アクロパイロット"
+  },
+  {
+   "id": "quiz_first",
+   "name": "クイズデビュー",
+   "desc": "クイズに初挑戦した",
+   "icon": "quiz",
+   "xp": 40,
+   "title": null
+  },
+  {
+   "id": "quiz_perfect",
+   "name": "全問正解",
+   "desc": "クイズ1プレイで全問正解した",
+   "icon": "quiz",
+   "xp": 200,
+   "title": null
+  },
+  {
+   "id": "quiz_50",
+   "name": "ドローン博士",
+   "desc": "クイズを50問習得した",
+   "icon": "book",
+   "xp": 250,
+   "title": "ドローン博士"
+  },
+  {
+   "id": "quiz_king",
+   "name": "ドローンクイズ王",
+   "desc": "クイズを全問習得した",
+   "icon": "trophy",
+   "xp": 800,
+   "title": "ドローンクイズ王"
+  },
+  {
+   "id": "level_5",
+   "name": "成長中パイロット",
+   "desc": "プレイヤーレベル5に到達した",
+   "icon": "star",
+   "xp": 0,
+   "title": null
+  },
+  {
+   "id": "level_10",
+   "name": "一人前パイロット",
+   "desc": "プレイヤーレベル10に到達した",
+   "icon": "star",
+   "xp": 0,
+   "title": "一人前パイロット"
+  },
+  {
+   "id": "collector",
+   "name": "コレクター",
+   "desc": "ドローンを5機解放した",
+   "icon": "garage",
+   "xp": 200,
+   "title": null
+  },
+  {
+   "id": "daily_3",
+   "name": "毎日の習慣",
+   "desc": "デイリーチャレンジを3回達成した",
+   "icon": "gift",
+   "xp": 120,
+   "title": null
+  },
+  {
+   "id": "sky_complete",
+   "name": "スカイコンプリート",
+   "desc": "総合達成率100%を達成した",
+   "icon": "trophy",
+   "xp": 1000,
+   "title": "スカイマスター"
+  },
+  {
+   "id": "crystal_hunter",
+   "name": "クリスタルハンター",
+   "desc": "散策マップのスカイクリスタルを15個集めた",
+   "icon": "star",
+   "xp": 300,
+   "title": "クリスタルハンター"
+  },
+  {
+   "id": "explorer_names",
+   "name": "名所めぐり",
+   "desc": "散策マップの名所を15か所発見した",
+   "icon": "map",
+   "xp": 200,
+   "title": null
+  }
+ ]
+}

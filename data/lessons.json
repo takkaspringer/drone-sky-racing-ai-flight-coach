@@ -1,0 +1,194 @@
+{
+  "_doc": "練習カリキュラム（20）。pos は練習場のスタート地点からの相対位置 [dx, 高さ, dz]（機首は -Z 方向）。テキスト中の {throttle}{pitch}{yaw}{roll} は操作モードに応じて『左スティック』『右スティック』に置き換わる。",
+  "lessons": [
+    {
+      "id": "L01", "no": 1, "title": "プロポの基本", "stage": "indoor", "camera": "pilot", "skills": ["基本"],
+      "intro": "プロポ（送信機）には2本のスティックがあり、上下左右の4つの操作（スロットル・ピッチ・ヨー・ロール）を組み合わせてドローンを動かします。まずは、それぞれのスティックがどの動きに対応しているか確かめましょう。",
+      "steps": [
+        { "type": "stick", "axis": "throttle", "dir": 1, "text": "{throttle}を上に倒してみよう。これがスロットル（上昇）です。" },
+        { "type": "stick", "axis": "throttle", "dir": -1, "text": "{throttle}を下に倒そう。スロットル（下降）です。" },
+        { "type": "stick", "axis": "pitch", "dir": 1, "text": "{pitch}を上に倒そう。ピッチ（前進）です。" },
+        { "type": "stick", "axis": "pitch", "dir": -1, "text": "{pitch}を下に倒そう。ピッチ（後進）です。" },
+        { "type": "stick", "axis": "yaw", "dir": -1, "text": "{yaw}を左に倒そう。ヨー（左旋回）です。" },
+        { "type": "stick", "axis": "yaw", "dir": 1, "text": "{yaw}を右に倒そう。ヨー（右旋回）です。" },
+        { "type": "stick", "axis": "roll", "dir": -1, "text": "{roll}を左に倒そう。ロール（左移動）です。" },
+        { "type": "stick", "axis": "roll", "dir": 1, "text": "{roll}を右に倒そう。ロール（右移動）です。" },
+        { "type": "explain", "text": "よくできました！このモードでは\n・スロットル（上昇/下降）＝{throttle}の上下\n・ピッチ（前進/後進）＝{pitch}の上下\n・ヨー（旋回）＝左スティックの左右\n・ロール（左右移動）＝右スティックの左右\nです。次のレッスンで実際に飛ばしてみよう！" }
+      ]
+    },
+    {
+      "id": "L02", "no": 2, "title": "離陸", "stage": "indoor", "camera": "pilot", "skills": ["スロットル"],
+      "intro": "離陸はスロットルをゆっくり上げて行います。いきなり大きく上げず、機体が浮いたらスティックを中央に戻して高度を保ちましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.5, "text": "{throttle}をゆっくり上に倒して離陸しよう（高さ1.5m以上）", "axes": ["throttle"] },
+        { "type": "hover", "pos": [0, 2, 0], "r": 1.6, "time": 4, "text": "スティックを中央に戻して、その場で4秒浮いていよう", "axes": ["throttle"] }
+      ]
+    },
+    {
+      "id": "L03", "no": 3, "title": "上昇と下降", "stage": "indoor", "camera": "pilot", "skills": ["スロットル", "高度"],
+      "intro": "スロットルで高さを調整します。目標の高さの光る板に合わせて、上昇・下降を練習しましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "まずは離陸しよう", "axes": ["throttle"] },
+        { "type": "altitude", "y": 5, "tol": 0.6, "time": 2, "text": "高さ5mまで上昇して2秒キープ", "axes": ["throttle"] },
+        { "type": "altitude", "y": 2, "tol": 0.6, "time": 2, "text": "高さ2mまで下降して2秒キープ", "axes": ["throttle"] },
+        { "type": "altitude", "y": 8, "tol": 0.6, "time": 2, "text": "高さ8mまで上昇して2秒キープ", "axes": ["throttle"] },
+        { "type": "altitude", "y": 3, "tol": 0.6, "time": 2, "text": "高さ3mまで下降して2秒キープ", "axes": ["throttle"] }
+      ]
+    },
+    {
+      "id": "L04", "no": 4, "title": "ホバリング", "stage": "indoor", "camera": "pilot", "skills": ["ホバリング"],
+      "intro": "ホバリングは、空中の一点にとどまる基本中の基本の技術です。小さな修正をこまめに行うのがコツ。光る箱の中に10秒間とどまりましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "hover", "pos": [0, 3, -4], "r": 1.0, "time": 10, "text": "光る箱（1m）の中に10秒間とどまろう。風や惰性に注意！", "axes": ["pitch", "roll", "throttle"], "measure": true }
+      ]
+    },
+    {
+      "id": "L05", "no": 5, "title": "前進と後進", "stage": "indoor", "camera": "pilot", "skills": ["ピッチ"],
+      "intro": "ピッチで前後に移動します。機体の向き（機首）が前です。前方のマーカーまで進み、またスタート地点に戻りましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "point", "pos": [0, 3, -14], "r": 1.6, "time": 1, "text": "{pitch}を上に倒して、前のマーカーまで前進しよう", "axes": ["pitch"] },
+        { "type": "point", "pos": [0, 3, -2], "r": 1.6, "time": 1, "text": "{pitch}を下に倒して、後進でスタート上空に戻ろう（向きは変えない）", "axes": ["pitch"], "keepYaw": true }
+      ]
+    },
+    {
+      "id": "L06", "no": 6, "title": "左右移動", "stage": "indoor", "camera": "pilot", "skills": ["ロール"],
+      "intro": "ロールで機体を左右に傾け、横に移動します。機首の向きは変わりません。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "point", "pos": [10, 3, -4], "r": 1.6, "time": 1, "text": "{roll}を右に倒して、右のマーカーまで移動", "axes": ["roll"], "keepYaw": true },
+        { "type": "point", "pos": [-10, 3, -4], "r": 1.6, "time": 1, "text": "{roll}を左に倒して、左のマーカーまで移動", "axes": ["roll"], "keepYaw": true },
+        { "type": "point", "pos": [0, 3, -4], "r": 1.4, "time": 2, "text": "真ん中に戻って2秒静止", "axes": ["roll"], "keepYaw": true }
+      ]
+    },
+    {
+      "id": "L07", "no": 7, "title": "左右旋回", "stage": "indoor", "camera": "pilot", "skills": ["ヨー"],
+      "intro": "ヨーで機首の向きを回転させます。位置は動かさず、向きだけを変えましょう。機首側のライトが白、後ろ側が赤です。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "yaw", "deg": -90, "tol": 12, "time": 1.5, "stay": 2.5, "text": "{yaw}を右に倒して、右に90°向きを変えよう（矢印の方向）", "axes": ["yaw"] },
+        { "type": "yaw", "deg": 90, "tol": 12, "time": 1.5, "stay": 2.5, "text": "今度は左に180°回って、左を向こう", "axes": ["yaw"] },
+        { "type": "yaw", "deg": 0, "tol": 10, "time": 2, "stay": 2.5, "text": "正面（奥）を向いて2秒静止", "axes": ["yaw"] }
+      ]
+    },
+    {
+      "id": "L08", "no": 8, "title": "四角形飛行", "stage": "lawn", "camera": "pilot", "skills": ["ピッチ", "ロール", "高度"],
+      "intro": "機首を前に向けたまま、四角形の4つの角を順番にまわります。前後（ピッチ）と左右（ロール）を使い分け、高度を一定に保ちましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "route", "points": [[-8, 3, -6], [-8, 3, -22], [8, 3, -22], [8, 3, -6], [-8, 3, -6]], "r": 2, "band": [2, 4.5], "keepYaw": true, "text": "機首を前に向けたまま、四角形の角をまわろう（高さ2〜4.5m）", "axes": ["pitch", "roll"], "measure": true }
+      ]
+    },
+    {
+      "id": "L09", "no": 9, "title": "円形飛行", "stage": "lawn", "camera": "pilot", "skills": ["ヨー", "ピッチ", "協調操作"],
+      "intro": "前進しながら旋回して、円を描くように飛びます。ピッチとヨーを同時に使う「協調操作」の練習です。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "route", "circle": [0, 4, -18, 10, 8], "r": 2.6, "band": [2.5, 6], "text": "前進しながら旋回して、円を一周しよう", "axes": ["pitch", "yaw"], "measure": true }
+      ]
+    },
+    {
+      "id": "L10", "no": 10, "title": "8の字飛行", "stage": "lawn", "camera": "pilot", "skills": ["協調操作", "ヨー"],
+      "intro": "2つの円をつなげた8の字を描きます。国家資格の実地試験にも出てくる重要な飛行です（このゲームの評価は試験の合否とは関係ありません）。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "route", "eight": [0, 4, -20, 8], "r": 2.6, "band": [2.5, 6], "text": "8の字のポイントを順番に通過しよう", "axes": ["pitch", "yaw", "roll"], "measure": true }
+      ]
+    },
+    {
+      "id": "L11", "no": 11, "title": "対面飛行", "stage": "lawn", "camera": "pilot", "skills": ["対面", "向き"],
+      "intro": "機首を自分（操縦者）の方に向けた状態で飛ばします。前後左右の操作が、見た目では逆になるので注意！機体から見た前後左右を考えましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "point", "pos": [0, 3, -12], "r": 2, "time": 1, "text": "まず奥に移動しよう", "axes": ["pitch"] },
+        { "type": "yaw", "deg": 180, "tol": 15, "time": 1.5, "stay": 3, "text": "その場で180°回転して、機首をこちら（操縦者）に向けよう", "axes": ["yaw"] },
+        { "type": "point", "pos": [7, 3, -12], "r": 2, "time": 1, "faceIn": true, "text": "機首をこちらに向けたまま、画面の右のマーカーへ（機体から見ると左！）", "axes": ["roll"] },
+        { "type": "point", "pos": [-7, 3, -12], "r": 2, "time": 1, "faceIn": true, "text": "画面の左のマーカーへ", "axes": ["roll"] },
+        { "type": "point", "pos": [0, 3, -4], "r": 2, "time": 1.5, "faceIn": true, "text": "手前のマーカーへ近づこう（機体から見ると前進）", "axes": ["pitch"] }
+      ]
+    },
+    {
+      "id": "L12", "no": 12, "title": "高度維持", "stage": "lawn", "camera": "pilot", "skills": ["高度"],
+      "intro": "移動しながら高さを一定に保つ練習です。高度計（画面下の数字）を見ながら、高さ5m±0.8mをキープしましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "altitude", "y": 5, "tol": 0.7, "time": 1.5, "text": "高さ5mまで上昇しよう", "axes": ["throttle"] },
+        { "type": "route", "points": [[12, 5, -10], [12, 5, -30], [-12, 5, -30], [-12, 5, -10]], "r": 2.4, "band": [4.2, 5.8], "text": "高さ4.2〜5.8mを保ったまま、ポイントをまわろう", "axes": ["throttle", "pitch", "roll"], "measure": true }
+      ]
+    },
+    {
+      "id": "L13", "no": 13, "title": "指定位置への移動", "stage": "lawn", "camera": "pilot", "skills": ["精密移動"],
+      "intro": "光る箱の中にぴたりと止める練習です。近づいたら速度を落とし、行き過ぎないように。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "hover", "pos": [10, 4, -14], "r": 1.2, "time": 2, "text": "右奥の箱に入って2秒静止", "axes": ["pitch", "roll"], "measure": true },
+        { "type": "hover", "pos": [-9, 2.5, -26], "r": 1.2, "time": 2, "text": "左奥の低い箱に入って2秒静止", "axes": ["pitch", "roll", "throttle"], "measure": true },
+        { "type": "hover", "pos": [0, 6, -8], "r": 1.2, "time": 2, "text": "手前の高い箱に入って2秒静止", "axes": ["pitch", "roll", "throttle"], "measure": true }
+      ]
+    },
+    {
+      "id": "L14", "no": 14, "title": "ゲート通過", "stage": "obstacle", "camera": "chase", "skills": ["ゲート", "精密移動"],
+      "intro": "ゲートの中心をまっすぐ通り抜ける練習です。ゲートの手前で向きと高さを合わせてから通過しましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "gates", "gates": [[0, 4, -15, 0], [-14, 5, -40, 0.6], [-20, 5, -130, 0], [20, 5, -130, 3.14]], "text": "光るゲートを順番に通過しよう", "axes": ["pitch", "yaw"], "measure": true }
+      ]
+    },
+    {
+      "id": "L15", "no": 15, "title": "スラローム", "stage": "obstacle", "camera": "chase", "skills": ["協調操作", "ロール"],
+      "intro": "並んだポールの間を、左右交互にすり抜けます。旋回とロールを組み合わせてリズムよく！",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "point", "pos": [-50, 3, -20], "r": 3, "time": 0.3, "text": "スラロームのスタート地点（左のポール列の手前）へ", "axes": ["pitch", "yaw"] },
+        { "type": "route", "abs": true, "points": [[-54, 3, 28], [-46, 3, 16], [-54, 3, 2], [-46, 3, -12], [-54, 3, -26], [-46, 3, -40]], "r": 2.4, "text": "ポールの間を左右交互にすり抜けよう", "axes": ["roll", "yaw", "pitch"], "measure": true }
+      ]
+    },
+    {
+      "id": "L16", "no": 16, "title": "障害物回避", "stage": "obstacle", "camera": "chase", "skills": ["障害物回避", "高度"],
+      "intro": "地面から立つネットは上を越え、上から下がるネットは下をくぐります。障害物までの距離と高さをよく見て判断しましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "route", "points": [[0, 5, -80], [0, 5, -96], [0, 4, -112]], "r": 2.4, "noCrash": 3, "text": "地面から立つ低いネットは上を越え、上から下がるネットは下をくぐろう", "axes": ["throttle", "pitch"], "measure": true },
+        { "type": "point", "pos": [0, 5, -122], "r": 3, "time": 1, "text": "ネットの向こう側で静止", "axes": ["pitch"] }
+      ]
+    },
+    {
+      "id": "L17", "no": 17, "title": "狭い場所での操縦", "stage": "obstacle", "camera": "rear", "skills": ["狭所", "精密移動"],
+      "intro": "幅6mほどのトンネルを、壁にぶつからずに通り抜けます。スピードを落とし、中央をキープしましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "point", "abs": true, "pos": [40, 2.6, 30], "r": 2.5, "time": 0.5, "text": "トンネルの入口（右のトンネル）の前へ", "axes": ["pitch", "yaw"] },
+        { "type": "route", "abs": true, "points": [[40, 2.6, 18], [40, 2.6, 6], [40, 2.6, -6], [40, 2.6, -16]], "r": 1.8, "noCrash": 1, "text": "壁にふれないよう、トンネルの中央を通り抜けよう", "axes": ["pitch", "roll", "throttle"], "measure": true }
+      ]
+    },
+    {
+      "id": "L18", "no": 18, "title": "正確な着陸", "stage": "lawn", "camera": "pilot", "skills": ["着陸"],
+      "intro": "ヘリパッドの中心にやさしく着陸します。真上で止まってから、ゆっくり降下するのがコツ。最後は{throttle}を下に倒して着陸します。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "point", "abs": true, "pos": [25, 4, -15], "r": 2, "time": 1, "text": "右奥のヘリパッドの真上へ", "axes": ["pitch", "roll"] },
+        { "type": "land", "abs": true, "pos": [25, 0, -15], "r": 1.6, "text": "ゆっくり降下して、パッドの中心に着陸しよう", "axes": ["throttle"], "measure": true }
+      ]
+    },
+    {
+      "id": "L19", "no": 19, "title": "FPVカメラでの操縦", "stage": "obstacle", "camera": "fpv", "skills": ["FPV"],
+      "intro": "機体のカメラ映像（FPV）だけを見て操縦します。機体が見えないので、画面の傾きや流れる景色から動きを感じ取りましょう。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "gates", "gates": [[0, 4, -15, 0], [0, 5, -48, 0], [-20, 5, -130, 0], [20, 5, -130, 3.14]], "text": "FPV視点でゲートを順番に通過しよう", "axes": ["pitch", "yaw"], "measure": true }
+      ]
+    },
+    {
+      "id": "L20", "no": 20, "title": "総合操縦チャレンジ", "stage": "obstacle", "camera": "chase", "skills": ["総合"],
+      "intro": "これまでの技術を組み合わせた総合チャレンジ。離陸→ホバリング→ゲート→スラローム→着陸を連続で行います。",
+      "steps": [
+        { "type": "takeoff", "height": 1.2, "text": "離陸しよう", "axes": ["throttle"] },
+        { "type": "hover", "pos": [0, 3, -6], "r": 1.2, "time": 4, "text": "光る箱の中で4秒ホバリング", "axes": ["throttle", "pitch", "roll"], "measure": true },
+        { "type": "gates", "gates": [[0, 4, -18, 0], [-14, 5, -40, 0.6]], "text": "ゲートを通過", "axes": ["pitch", "yaw"], "measure": true },
+        { "type": "route", "abs": true, "points": [[-54, 3, -26], [-46, 3, -12], [-54, 3, 2], [-46, 3, 16]], "r": 2.4, "text": "ポールを左右交互にすり抜けよう", "axes": ["roll", "yaw", "pitch"], "measure": true },
+        { "type": "land", "abs": true, "pos": [0, 0, 60], "r": 2, "text": "スタートのヘリパッドに戻って着陸しよう", "axes": ["throttle", "pitch"], "measure": true }
+      ]
+    }
+  ]
+}

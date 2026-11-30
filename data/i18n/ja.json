@@ -1,0 +1,17 @@
+{
+  "stick.up": "上昇",
+  "stick.down": "下降",
+  "stick.fwd": "前進",
+  "stick.back": "後進",
+  "stick.yawL": "左旋回",
+  "stick.yawR": "右旋回",
+  "stick.left": "左移動",
+  "stick.right": "右移動",
+  "mode.race": "レースモード",
+  "mode.explore": "散策モード",
+  "mode.practice": "練習モード",
+  "mode.quiz": "クイズモード",
+  "common.ok": "OK",
+  "common.cancel": "キャンセル",
+  "common.back": "戻る"
+}

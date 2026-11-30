@@ -1,0 +1,22 @@
+{
+  "name": "drone-sky-racing",
+  "version": "3.1.0-beta",
+  "private": true,
+  "description": "DRONE SKY RACING - ドローンレース・操縦学習3Dゲーム（ブラウザ版）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch --serve",
+    "serve": "node scripts/serve.mjs dist 5173",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node scripts/build.mjs --tests && node tests/run-tests.mjs",
+    "export-glb": "node scripts/build.mjs --glb && node build-tmp/export-glb.mjs",
+    "export-unity": "node scripts/build.mjs --unity && node build-tmp/export-unity.mjs",
+    "dev:ai": "node scripts/build.mjs --ai-coach && node scripts/serve.mjs dist-ai-coach 5173",
+    "build:ai": "node scripts/build.mjs --ai-coach --production"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

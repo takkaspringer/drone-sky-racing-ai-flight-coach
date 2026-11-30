@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Flight Coach – Firebase AI Logic 動作確認（開発用）</title>
+<style>
+  body{font-family:system-ui,"Meiryo",sans-serif;background:#0f2a55;color:#fff;margin:0;padding:18px;line-height:1.6}
+  main{max-width:900px;margin:auto}
+  h1{font-size:22px;margin:0 0 6px} h2{font-size:17px;color:#ffd23f;margin:22px 0 6px}
+  .box{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;margin:10px 0}
+  textarea,input,select{width:100%;box-sizing:border-box;font:14px ui-monospace,Consolas,monospace;border-radius:8px;border:0;padding:8px}
+  textarea{height:150px}
+  button{font:700 15px system-ui,"Meiryo",sans-serif;padding:10px 16px;border-radius:10px;border:0;background:#ffd23f;color:#10274d;cursor:pointer;margin:4px 6px 4px 0}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#081a38;border-radius:8px;padding:10px;font-size:13px;max-height:340px;overflow:auto}
+  .st{display:inline-block;padding:2px 10px;border-radius:99px;background:#33507f;font-weight:700}
+  .ok{background:#1f8a4c}.ng{background:#b3343a}.wait{background:#a77a10}
+  .warn{color:#ffb4b4}.small{font-size:12px;color:#c8d4ea}
+  label{display:block;margin:6px 0 2px;font-weight:700}
+</style>
+</head>
+<body><main>
+<h1>AI Flight Coach – Firebase AI Logic 動作確認（開発者・成人テスター専用）</h1>
+<p class="small" id="buildInfo" style="color:#ffd23f;font-weight:700"></p>
+<p class="small">この画面は <b>localhost 専用</b> の確認ツールです。ゲーム本体・体験版とは無関係で、プレイデータや個人情報は送信しません（送るのは下の固定サンプル文だけです）。</p>
+
+<h2>1. Firebase の設定</h2>
+<div class="box">
+  <label>firebaseConfig（Firebase コンソールの「ウェブアプリ」に表示される <code>{ apiKey: ..., projectId: ... }</code> 部分をそのまま貼り付け）</label>
+  <textarea id="cfg" placeholder='{ apiKey: "...", authDomain: "...", projectId: "...", appId: "..." }'></textarea>
+  <label><input type="checkbox" id="useAC" checked style="width:auto"> App Check を使う（デバッグトークン・localhost 専用）</label>
+  <p class="small">設定はこのPCのブラウザ（localhost）の中だけに保存されます。</p>
+  <button id="btnInit">初期化する</button> <span id="stInit" class="st">未初期化</span>
+  <div id="tokBox" style="display:none" class="box">
+    <b>App Check デバッグトークン</b>（Firebase コンソール → セキュリティ → App Check → アプリ → 対象アプリの「︙」→「デバッグトークンを管理」で追加してください。<span class="warn">他人に見せたり、動画・GitHub に載せたりしないでください</span>）
+    <pre id="tok"></pre>
+  </div>
+</div>
+
+<h2>2. 端末内 AI（Chrome の Gemini Nano）</h2>
+<div class="box">
+  <div class="row">
+    <div><label>言語</label><select id="lang"><option value="ja">日本語 (ja)</option><option value="en">English (en)</option></select></div>
+  </div>
+  <button id="btnAvail">端末内AIの状態を調べる</button>
+  <button id="btnDl">端末内モデルを準備する（ダウンロード）</button>
+  <span id="stDev" class="st">未確認</span>
+</div>
+
+<h2>3. 実際に AI を呼び出す</h2>
+<div class="box">
+  <div class="row">
+    <div><label>推論モード</label><select id="mode">
+      <option value="prefer_on_device">AUTO（端末内を優先・使えなければクラウド）PREFER_ON_DEVICE</option>
+      <option value="only_on_device">ON-DEVICE のみ（ONLY_ON_DEVICE）</option>
+      <option value="only_in_cloud">CLOUD のみ（ONLY_IN_CLOUD）</option>
+      <option value="prefer_in_cloud">クラウド優先（PREFER_IN_CLOUD）</option>
+    </select></div>
+    <div><label>出力形式</label><select id="fmt"><option value="text">テキスト</option><option value="json">JSON（構造化出力）</option></select></div>
+  </div>
+  <label>送信する文（固定のテスト用サンプル。実際のプレイ記録ではありません）</label>
+  <pre id="prompt"></pre>
+  <button id="btnRun" disabled>AI に送る</button> <span id="stRun" class="st">待機中</span>
+  <p class="small">連続送信防止：1回送ると 10 秒間は押せません。ボタンを押したときだけ送信します。</p>
+  <pre id="out"></pre>
+</div>
+
+<h2>ログ</h2>
+<pre id="log"></pre>
+
+<script type="module">
+const V = '13.4.0';
+// クラウドのモデル名（Gemini Developer API・請求不要のモデル）。inCloudParams を渡すときは model が必須
+const CLOUD_MODEL = 'gemini-3.5-flash-lite';
+const BUILD = 'ai-test r3 / 2026-12-01 01:57 JST';
+document.getElementById('buildInfo').textContent = `ビルド: ${BUILD} ／ Firebase SDK ${V} ／ クラウドモデル: ${CLOUD_MODEL}`;
+const $ = (id) => document.getElementById(id);
+const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); $('log').textContent = `[${new Date().toLocaleTimeString()}] ${s}\n` + $('log').textContent; };
+const setSt = (id, text, cls = '') => { const e = $(id); e.textContent = text; e.className = 'st ' + cls; };
+
+const SAMPLE_EN = 'Test sample (fixed, not real play data): lesson L05 "Hover", time 42.3 s, max altitude drift 1.8 m, crashes 0, stick inputs mostly smooth.';
+const SAMPLE_JA = 'テスト用の固定サンプル（実際のプレイ記録ではありません）：レッスンL05「ホバリング」、時間42.3秒、高度のずれ最大1.8m、墜落0回、スティック操作はおおむね滑らか。';
+const promptFor = (lang, fmt) => {
+  const s = lang === 'ja' ? SAMPLE_JA : SAMPLE_EN;
+  const ask = lang === 'ja'
+    ? (fmt === 'json' ? '上のドローン練習結果について、summary（1文）、good（良かった点1つ）、improve（改善点1つ）を日本語で JSON にしてください。' : '上のドローン練習結果について、初心者向けの短いアドバイスを日本語で2文で書いてください。')
+    : (fmt === 'json' ? 'For the drone practice result above, return JSON with summary (1 sentence), good (one strength), improve (one improvement) in English.' : 'Give two short sentences of beginner-friendly advice in English for the drone practice result above.');
+  return s + '\n' + ask;
+};
+const refreshPrompt = () => { $('prompt').textContent = promptFor($('lang').value, $('fmt').value); };
+$('lang').onchange = refreshPrompt; $('fmt').onchange = refreshPrompt; refreshPrompt();
+
+// 設定の保存（localhost のこのページ専用キー）
+const CFG_KEY = 'dsrAiCoachTest.firebaseConfig';
+try { $('cfg').value = localStorage.getItem(CFG_KEY) || ''; } catch {}
+
+function parseConfig(text) {
+  // { apiKey: "..." } 形式（キーに引用符なし）も JSON に直して読む
+  const body = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+  const json = body.replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
+  const c = JSON.parse(json);
+  if (!c.apiKey || !c.projectId || !c.appId) throw new Error('apiKey / projectId / appId が見つかりません');
+  return c;
+}
+
+let fb = null, ai = null;
+// App Check のデバッグトークンはコンソールに出るので、それを拾って画面に表示する
+const origLog = console.log.bind(console), origWarn = console.warn.bind(console), origInfo = console.info.bind(console);
+const catchTok = (...a) => { const s = a.join(' '); const m = s.match(/debug token[^:]*:\s*([0-9a-f-]{30,})/i); if (m) { $('tok').textContent = m[1]; $('tokBox').style.display = ''; } };
+console.log = (...a) => { catchTok(...a); origLog(...a); };
+console.warn = (...a) => { catchTok(...a); origWarn(...a); };
+console.info = (...a) => { catchTok(...a); origInfo(...a); };
+
+$('btnInit').onclick = async () => {
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') { setSt('stInit', 'localhost 以外では使えません', 'ng'); return; }
+  try {
+    const cfg = parseConfig($('cfg').value);
+    try { localStorage.setItem(CFG_KEY, $('cfg').value); } catch {}
+    setSt('stInit', '読み込み中…', 'wait');
+    const appMod = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const aiMod = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-ai.js`);
+    const app = appMod.initializeApp(cfg, 'ai-coach-test');
+    if ($('useAC').checked) {
+      self.FIREBASE_APPCHECK_DEBUG_TOKEN = true; // localhost 専用
+      const ac = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app-check.js`);
+      // デバッグモードでは reCAPTCHA は使われない（プレースホルダのキー）
+      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider('debug-mode-placeholder'), isTokenAutoRefreshEnabled: false });
+      log('App Check（デバッグ）を初期化しました');
+    }
+    ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+    fb = aiMod;
+    setSt('stInit', `初期化OK（SDK ${V}）`, 'ok');
+    log('Firebase AI Logic 初期化 OK', { projectId: cfg.projectId, sdk: V });
+    $('btnRun').disabled = false;
+  } catch (e) { setSt('stInit', '失敗：' + (e.message || e), 'ng'); log('初期化エラー', String(e)); }
+};
+
+function makeModel() {
+  const lang = $('lang').value;
+  const opts = {
+    // SDK の InferenceMode 定数をそのまま使う（AUTO=PREFER_ON_DEVICE / ONLY_ON_DEVICE / ONLY_IN_CLOUD / PREFER_IN_CLOUD）
+    mode: fb.InferenceMode[$('mode').value.toUpperCase()] ?? $('mode').value,
+    onDeviceParams: { createOptions: { expectedInputs: [{ type: 'text', languages: [lang] }], expectedOutputs: [{ type: 'text', languages: [lang] }] } },
+    inCloudParams: { model: CLOUD_MODEL, generationConfig: { maxOutputTokens: 400, temperature: 0.4 } },
+  };
+  if ($('fmt').value === 'json') {
+    const S = fb.Schema;
+    const schema = S.object({ properties: { summary: S.string(), good: S.string(), improve: S.string() } });
+    opts.inCloudParams.generationConfig.responseMimeType = 'application/json';
+    opts.inCloudParams.generationConfig.responseSchema = schema;
+    opts.onDeviceParams.promptOptions = { responseConstraint: { type: 'object', properties: { summary: { type: 'string' }, good: { type: 'string' }, improve: { type: 'string' } }, required: ['summary', 'good', 'improve'] } };
+  }
+  log('getGenerativeModel に渡す引数', { mode: opts.mode, inCloudParams: { model: opts.inCloudParams.model }, onDevice: opts.onDeviceParams.createOptions.expectedInputs });
+  return fb.getGenerativeModel(ai, opts);
+}
+
+$('btnAvail').onclick = async () => {
+  const lang = $('lang').value;
+  if (!('LanguageModel' in self)) { setSt('stDev', 'この Chrome では端末内AIが使えません（Prompt API なし）', 'ng'); log('LanguageModel API なし。Chrome 139+ とフラグ設定を確認'); return; }
+  try {
+    const a = await LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: [lang] }], expectedOutputs: [{ type: 'text', languages: [lang] }] });
+    const map = { available: ['端末内AI 使用可能', 'ok'], downloadable: ['モデル未ダウンロード', 'wait'], downloading: ['モデルをダウンロード中', 'wait'], unavailable: ['この端末・言語では使用不可', 'ng'] };
+    const [t, c] = map[a] || [a, ''];
+    setSt('stDev', t + `（${a}）`, c); log('LanguageModel.availability', lang, a);
+  } catch (e) { setSt('stDev', 'エラー：' + e.message, 'ng'); log('availability エラー', String(e)); }
+};
+
+$('btnDl').onclick = async () => {
+  if (!fb) { log('先に「初期化する」を押してください'); return; }
+  try {
+    const m = makeModel();
+    setSt('stDev', 'モデル準備を開始…', 'wait');
+    await m.initializeDeviceModel((p) => { log('ダウンロード進捗', p); setSt('stDev', 'ダウンロード中 ' + (typeof p === 'number' ? Math.round(p * 100) + '%' : ''), 'wait'); });
+    log('initializeDeviceModel 完了');
+    $('btnAvail').click();
+  } catch (e) { setSt('stDev', '準備エラー：' + e.message, 'ng'); log('initializeDeviceModel エラー', String(e)); }
+};
+
+let busy = false;
+$('btnRun').onclick = async () => {
+  if (busy || !fb) return;
+  busy = true; $('btnRun').disabled = true;
+  setSt('stRun', 'AI 処理中…', 'wait'); $('out').textContent = '';
+  const t0 = performance.now();
+  try {
+    const model = makeModel();
+    const result = await model.generateContent(promptFor($('lang').value, $('fmt').value));
+    const r = result.response;
+    const src = r.inferenceSource; // SDK が返す実際の推論経路（ON_DEVICE / IN_CLOUD）
+    const ms = Math.round(performance.now() - t0);
+    const label = src === fb.InferenceSource?.ON_DEVICE || /device/i.test(String(src)) ? 'On-device AI' : (src ? 'Cloud AI' : '経路不明（SDKが返さず）');
+    setSt('stRun', `成功：${label}（inferenceSource=${src}、${ms} ms）`, 'ok');
+    $('out').textContent = r.text();
+    log('生成成功', { model: CLOUD_MODEL, mode: $('mode').value, inferenceSource: src, ms, lang: $('lang').value, fmt: $('fmt').value });
+  } catch (e) {
+    const msg = String(e?.message || e);
+    let hint = '';
+    if (/429|quota|RESOURCE_EXHAUSTED/i.test(msg)) hint = '（無料枠の上限。時間をおいて再試行）';
+    else if (/app.?check|attestation|403/i.test(msg)) hint = '（App Check：デバッグトークン未登録の可能性）';
+    else if (/api.*not.*enabled|SERVICE_DISABLED|firebasevertexai|generativelanguage/i.test(msg)) hint = '（AI Logic / Gemini Developer API が未有効の可能性）';
+    else if (/on.?device|LanguageModel/i.test(msg)) hint = '（端末内AIが使えない状態）';
+    else if (!navigator.onLine) hint = '（オフライン）';
+    setSt('stRun', '失敗' + hint, 'ng'); $('out').textContent = msg; log('生成エラー', msg);
+  } finally {
+    busy = false;
+    let left = 10; const tick = () => { if (left <= 0) { $('btnRun').disabled = false; $('btnRun').textContent = 'AI に送る'; return; } $('btnRun').textContent = `待機 ${left} 秒`; left--; setTimeout(tick, 1000); }; tick();
+  }
+};
+</script>
+</main></body></html>
