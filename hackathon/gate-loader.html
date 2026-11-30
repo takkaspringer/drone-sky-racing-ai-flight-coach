@@ -1,0 +1,49 @@
+<div id="gate" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 30%,#2f7fd8,#0d2a55);color:#fff;font:15px/1.55 system-ui,'Meiryo',sans-serif">
+ <form id="gf" style="max-width:620px;width:100%;background:rgba(9,25,55,.9);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:18px 20px">
+  <h1 style="font-size:22px;margin:0">DRONE SKY RACING – AI Flight Coach</h1>
+  <p style="margin:0 0 8px;opacity:.85">ドローンスカイレーシング AIフライトコーチ</p>
+  <p><b>Adults only (18+).</b> This hackathon build uses Google's Gemini API, which may only be used by people aged 18 or older. Access is limited to judges, developers and adult testers who have an access code.</p>
+  <p style="opacity:.92"><b>18歳以上の方専用です。</b>このハッカソン版は Google の Gemini API を使用しており、利用規約により18歳以上の方のみ利用できます。アクセスコードをお持ちの審査員・開発者・成人テスターに限定しています。</p>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-weight:700"><input type="checkbox" id="g18" style="width:22px;height:22px;flex:none"> I confirm I am 18 years of age or older. ／ 18歳以上であることを確認しました。</label>
+  <label style="display:block;font-weight:700;margin:8px 0">Access code ／ アクセスコード<input id="gcode" autocomplete="off" autocapitalize="characters" spellcheck="false" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border-radius:10px;border:0;font-size:17px;letter-spacing:.05em"></label>
+  <div id="gerr" aria-live="polite" style="color:#ffb3b3;min-height:1.4em;font-weight:700"></div>
+  <button id="gok" type="submit" style="display:block;width:100%;font:800 17px system-ui,sans-serif;padding:12px;border-radius:14px;border:3px solid #fff;background:#ffd23f;color:#10274d;cursor:pointer">Enter ／ はじめる</button>
+  <p style="font-size:12px;opacity:.8">Under 18? Please close this page. ／ 18歳未満の方はこのページを閉じてください。<br>The game files are encrypted; they can only be opened with a valid access code.</p>
+ </form>
+</div>
+<script>
+(function(){
+  var M=__META__, K='dsrai.k';
+  var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)});};
+  var boot=document.getElementById('boot'); if(boot) boot.style.display='none';
+  var err=document.getElementById('gerr'), tries=0;
+  function run(raw){
+    return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(key){
+      return fetch('game.bin',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('load');return r.arrayBuffer();}).then(function(buf){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(M.iv)},key,buf);
+      }).then(function(plain){
+        window.__DSR_GATE_OK=true;
+        document.getElementById('gate').remove(); if(boot) boot.style.display='';
+        var s=document.createElement('script'); s.src=URL.createObjectURL(new Blob([plain],{type:'text/javascript'})); document.body.appendChild(s);
+      });
+    });
+  }
+  function derive(code){
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(M.salt),iterations:M.iter,hash:'SHA-256'},k,256);
+    });
+  }
+  try { var saved=localStorage.getItem(K); if(saved){ var o=JSON.parse(saved); if(o.s===M.salt && Date.now()-o.t<30*864e5){ document.getElementById('gate').style.visibility='hidden'; run(b64(o.k)).catch(function(){ localStorage.removeItem(K); document.getElementById('gate').style.visibility=''; }); } } } catch(e){}
+  document.getElementById('gf').onsubmit=function(e){
+    e.preventDefault();
+    if(!document.getElementById('g18').checked){ err.textContent='Please confirm you are 18 or older. ／ 18歳以上の確認にチェックしてください。'; return; }
+    if(tries>=10){ err.textContent='Too many attempts. Reload later. ／ 試行回数が多すぎます。'; return; }
+    tries++; err.textContent='Checking… ／ 確認中…';
+    var code=document.getElementById('gcode').value.trim().toUpperCase();
+    derive(code).then(function(bits){
+      var raw=new Uint8Array(bits);
+      return run(raw).then(function(){ try{ localStorage.setItem(K,JSON.stringify({s:M.salt,t:Date.now(),k:btoa(String.fromCharCode.apply(null,raw))})); }catch(e){} });
+    }).catch(function(){ err.textContent='Wrong access code. ／ アクセスコードが違います。'; });
+  };
+})();
+</script>
