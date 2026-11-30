@@ -72,7 +72,9 @@ class HybridAIService {
       if ((AI_CFG.appCheckDebug || isLocalDev()) && local) (self as unknown as Record<string, unknown>).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
       if (AI_CFG.recaptchaSiteKey || ((AI_CFG.appCheckDebug || isLocalDev()) && local)) {
         const ac = await imp(`${base}/firebase-app-check.js`);
-        ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(AI_CFG.recaptchaSiteKey || 'debug-mode'), isTokenAutoRefreshEnabled: true });
+        // 本番：Fraud Defense（旧 reCAPTCHA Enterprise）。reCAPTCHA Classic(v3) は Firebase で新規登録できなくなったため
+        const Provider = AI_CFG.recaptchaSiteKey && !local ? ac.ReCaptchaEnterpriseProvider : ac.ReCaptchaV3Provider;
+        ac.initializeAppCheck(app, { provider: new Provider(AI_CFG.recaptchaSiteKey || 'debug-mode'), isTokenAutoRefreshEnabled: true });
         this.appCheck = AI_CFG.recaptchaSiteKey && !local ? 'recaptcha-v3' : 'debug';
       }
       const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });

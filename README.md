@@ -4,7 +4,10 @@
 
 Created by **美味しい果糖 (Kato)**.
 
-> ⚠️ **Adults only (18+).** This hackathon build calls Google's Gemini API. Under the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms), users must be 18 or older, so the build starts with an 18+ confirmation **and** an access code for judges and adult testers. The separate children's workshop version of the game contains **no generative AI** and sends no data.
+**▶ Live demo:** https://drone-sky-racing-ai-coach.pages.dev (adults 18+, access code required — see Devpost testing instructions)  
+**▶ Demo video:** [TODO – YouTube URL]
+
+> ⚠️ **Adults only (18+).** This hackathon build calls Google's Gemini API. Under the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms), users must be 18 or older, so the hosted build requires an 18+ confirmation **and** an access code. The game bundle itself (`game.bin`) is **AES-256-GCM encrypted** with a key derived from the access code (PBKDF2-SHA256, 300k iterations); the code is not embedded anywhere, so without it neither the game nor its Firebase config can be loaded. The page is also `noindex` and not linked from anywhere public. The separate children's workshop version of the game contains **no generative AI** and sends no data.
 
 ---
 
@@ -29,7 +32,7 @@ The UI always separates **"Measured by the game (real data)"** from **"AI-genera
 | `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE / ONLY_ON_DEVICE / ONLY_IN_CLOUD, onDeviceParams, inCloudParams: { model: 'gemini-3.5-flash-lite', generationConfig } })` | `src/ai/HybridAI.ts` (`model`) |
 | `model.initializeDeviceModel()` (on a user gesture) | `src/ai/HybridAI.ts` (`prepareDevice`) |
 | `model.generateContent()` + `response.inferenceSource` | `src/ai/HybridAI.ts` (`generate`) |
-| App Check: `initializeAppCheck` with `ReCaptchaV3Provider` (production); debug provider on localhost only | `src/ai/HybridAI.ts` (`init`) |
+| App Check: `initializeAppCheck` with `ReCaptchaEnterpriseProvider` (Fraud Defense, production); debug provider on localhost only | `src/ai/HybridAI.ts` (`init`) |
 | Prompt built only from measured numbers + JSON parsing + lesson-ID validation | `src/ai/coachUI.ts` |
 | What is measured (no personal data) | `src/ai/flightReport.ts`, `src/practice/PracticeScene.ts`, `src/race/RaceScene.ts` |
 
@@ -55,7 +58,7 @@ All on Windows desktop Chrome with Gemini Nano downloaded, Firebase Spark plan, 
 - An in-flight lock prevents duplicate sends, and each send is followed by a **20-second cooldown**.
 - A client-side **daily cap of 25 cloud requests**. On-device requests don't count toward it.
 - On `429` / quota errors, the cloud AI is paused and the game keeps working. AUTO mode then tries on-device only.
-- App Check (reCAPTCHA v3) protects the cloud endpoint.
+- App Check (Fraud Defense / reCAPTCHA Enterprise in production) protects the cloud endpoint.
 - The UI shows the AI status: On-device AI / Cloud AI / Model downloading / AI unavailable / Offline / Connection error.
 
 ## Privacy
@@ -71,6 +74,7 @@ npm install
 cp hackathon/.env.example hackathon/.env   # fill in your own Firebase web config (see below)
 npm run dev:ai                             # http://localhost:5173
 npm run build:ai                           # production build → build-ai-coach/
+node hackathon/make-publish.mjs            # encrypted, access-code-gated publish folder → publish-ai-coach/
 ```
 
 **Enable on-device AI (Gemini Nano) in Chrome**
@@ -83,7 +87,7 @@ npm run build:ai                           # production build → build-ai-coach
 2. Add a **Web app** and copy its config into `hackathon/.env`. Use `.env.example` as the template.
 3. Open **AI Logic → Get started → Gemini Developer API**.
 4. Set up **App Check**:
-   - Production: register the web app with **reCAPTCHA v3**, using a site key created for your hosting domain. Put the key in `RECAPTCHA_V3_SITE_KEY`.
+   - Production: register the web app with **Fraud Defense (formerly reCAPTCHA Enterprise)** using a score-based site key created for your hosting domain (reCAPTCHA Classic v3 can no longer be newly registered in Firebase). Put the site key in `RECAPTCHA_V3_SITE_KEY` (the variable name is kept for compatibility).
    - Local development: set `APPCHECK_DEBUG=true` (it's ignored in production builds). Open the app on `localhost`, copy the debug token from the browser console, and register it under **App Check → Apps → Manage debug tokens**. Never commit or share the token.
 5. Optionally, enforce App Check for the Firebase AI Logic API after you've confirmed requests are verified.
 

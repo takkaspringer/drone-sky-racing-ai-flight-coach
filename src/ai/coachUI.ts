@@ -317,7 +317,7 @@ export function aiMenu(game: Game) {
         h('div', null, h('span', null, 'SDK'), h('b', null, `Firebase JS SDK ${AI_CFG.sdkVersion}`)),
         h('div', null, h('span', null, lang === 'en' ? 'Build' : 'ビルド'), h('b', null, AI_CFG.buildStamp || '-')),
         h('div', null, h('span', null, lang === 'en' ? 'Cloud model' : 'クラウドのモデル'), h('b', null, AI_CFG.cloudModel || DEFAULT_CLOUD_MODEL)),
-        h('div', null, h('span', null, 'App Check'), h('b', null, hybridAI.appCheck === 'none' ? (lang === 'en' ? 'starts on first AI use' : '初回の AI 利用時に開始') : hybridAI.appCheck === 'debug' ? (lang === 'en' ? 'debug provider (localhost)' : 'デバッグ（localhost）') : 'reCAPTCHA v3'))),
+        h('div', null, h('span', null, 'App Check'), h('b', null, hybridAI.appCheck === 'none' ? (lang === 'en' ? 'starts on first AI use' : '初回の AI 利用時に開始') : hybridAI.appCheck === 'debug' ? (lang === 'en' ? 'debug provider (localhost)' : 'デバッグ（localhost）') : 'reCAPTCHA Enterprise (Fraud Defense)'))),
       ...(!hybridAI.configured && isLocalDev() ? [devConfigBox(render)] : []),
       h('div', { class: 'ai-row' },
         btn(L().checkDevice, () => { hybridAI.checkDevice(lang).then(render); }, { cls: 'white small' }),
