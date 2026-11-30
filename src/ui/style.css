@@ -1072,3 +1072,7 @@ body:has(#ui .modal-layer:not(:empty)) .demo-badge{left:50%;right:auto;top:calc(
 @keyframes aiSpin{to{transform:rotate(360deg)}}
 .ai-go{white-space:normal}
 @media (max-height:420px){.ai-title-box{top:6px;right:6px}.ai-title-btn{padding:4px 10px;font-size:13px}.ai-kv{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.ai-coach{font-size:13px}}
+/* AI Coach: iPhone scroll fix — body scrolls independently, buttons never cover text, safe area respected */
+#ui .modal-layer .modal-bg:has(.ai-dialog){padding-bottom:calc(10px + var(--sab,0px))}
+.ai-dialog>.dlg-body{padding-bottom:18px;overflow-wrap:anywhere}
+.ai-dialog>.dlg-foot{position:relative;z-index:1;background:var(--paper)}

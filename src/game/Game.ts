@@ -92,7 +92,7 @@ export class Game {
     document.addEventListener('gesturestart', (e) => e.preventDefault());
     document.addEventListener('dblclick', (e) => e.preventDefault());
     document.addEventListener('contextmenu', (e) => { if (!(e.target as HTMLElement).closest('input,textarea')) e.preventDefault(); });
-    document.addEventListener('touchmove', (e) => { if (!(e.target as HTMLElement).closest('.scroll')) e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', (e) => { if (!(e.target as HTMLElement).closest('.scroll,.dlg-body')) e.preventDefault(); }, { passive: false });
     window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
     const updOrient = () => document.body.classList.toggle('need-landscape', !!this.scene && this.scene.name !== 'title' && this.scene.name !== 'quiz');
     setInterval(updOrient, 1000);
